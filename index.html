@@ -540,7 +540,7 @@
       };
       try {
         if (editId.value) {
-          await set(ref(db, "menu/" + editId.value), payload);
+          await set(ref(db, "products/" + editId.value), payload);
           adminMsg.textContent = "Ürün güncellendi.";
         } else {
           await push(productsRef, payload);
