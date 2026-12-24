@@ -277,6 +277,11 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
+    .ikram-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
     .ikram-choice {
       display: flex;
       align-items: center;
@@ -389,7 +394,7 @@
       <h2>Tüm Menü Çeşitleri</h2>
       <span class="status-pill" id="dbStatusPill">Firebase Bağlanıyor...</span>
     </div>
-    <span class="promo-pill">Ücretsiz İkramlar: Ekmek, Çoban Salata, Piyaz</span>
+    <span class="promo-pill">Ekmek + 1 adet Salata veya Piyaz İkram!</span>
   </div>
   <div class="grid" id="productGrid">
     <div class="empty">Menü yükleniyor...</div>
@@ -437,18 +442,13 @@
       </div>
 
       <div class="ikram-group">
-        <div class="ikram-title">2 - Çoban Salata</div>
-        <div class="ikram-row">
-          <label class="ikram-choice"><input type="radio" name="ikramSalata" value="Soğanlı" checked> Soğanlı</label>
-          <label class="ikram-choice"><input type="radio" name="ikramSalata" value="Soğansız"> Soğansız</label>
-        </div>
-      </div>
-
-      <div class="ikram-group">
-        <div class="ikram-title">3 - Piyaz</div>
-        <div class="ikram-row">
-          <label class="ikram-choice"><input type="radio" name="ikramPiyaz" value="Soğanlı" checked> Soğanlı</label>
-          <label class="ikram-choice"><input type="radio" name="ikramPiyaz" value="Soğansız"> Soğansız</label>
+        <div class="ikram-title">2 - Salata / Piyaz (Sadece 1 seçim)</div>
+        <div class="ikram-col">
+          <label class="ikram-choice"><input type="radio" name="ikramSalata" value="Çoban Salata (Soğanlı)" checked> Çoban Salata (Soğanlı)</label>
+          <label class="ikram-choice"><input type="radio" name="ikramSalata" value="Çoban Salata (Soğansız)"> Çoban Salata (Soğansız)</label>
+          <label class="ikram-choice"><input type="radio" name="ikramSalata" value="Piyaz (Soğanlı)"> Piyaz (Soğanlı)</label>
+          <label class="ikram-choice"><input type="radio" name="ikramSalata" value="Piyaz (Soğansız)"> Piyaz (Soğansız)</label>
+          <label class="ikram-choice"><input type="radio" name="ikramSalata" value="İstemiyorum"> İstemiyorum</label>
         </div>
       </div>
 
@@ -729,8 +729,7 @@
     if (!pendingProduct) return;
     const ekmek = document.querySelector('input[name="ikramEkmek"]:checked').value;
     const salata = document.querySelector('input[name="ikramSalata"]:checked').value;
-    const piyaz = document.querySelector('input[name="ikramPiyaz"]:checked').value;
-    const freeSummary = `Ekmek: ${ekmek} | Çoban Salata: ${salata} | Piyaz: ${piyaz}`;
+    const freeSummary = `Ekmek: ${ekmek} | Salata/Piyaz: ${salata}`;
 
     const existing = cart.find(i => i.id === pendingProduct.id && i.free === freeSummary);
     if (existing) {
