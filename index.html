@@ -333,7 +333,7 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
-    const productsRef = ref(db,bulvar_yemek_salonu/products");
+    const productsRef = ref(db,bulvaryemeksalonu/products");
 
     let products = [];
     let activeCategory = "Tümü";
@@ -540,7 +540,7 @@
       };
       try {
         if (editId.value) {
-          await set(ref(db,bulvar_yemek_salonu/products") + editId.value), payload);
+          await set(ref(db,"bulvaryemeksalonu/products") + editId.value), payload);
           adminMsg.textContent = "Ürün güncellendi.";
         } else {
           await push(productsRef, payload);
@@ -588,7 +588,7 @@
       list.querySelectorAll("[data-del]").forEach(btn => {
         btn.onclick = async () => {
           if (confirm("Bu ürünü silmek istediğine emin misin?")) {
-            await remove(ref(db,bulvar_yemek_salonu/products") + btn.dataset.del));
+            await remove(ref(db,bulvaryemeksalonu/products") + btn.dataset.del));
           }
         };
       });
