@@ -1,96 +1,183 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bulvar Yemek Salonu | Online Menü ve Sipariş</title>
+  <title>BULVAR YEMEK SALONU | Online Menü ve Sipariş</title>
   <style>
     :root {
       --primary: #d35400;
       --primary-dark: #a04000;
       --dark: #1f2937;
-      --light: #f8f9fa;
-      --border: #e5e7eb;
-      --success: #16a34a;
+      --light: #fff7ed;
+      --card: #ffffff;
+      --border: #fed7aa;
+      --green: #16a34a;
       --danger: #dc2626;
       --radius: 12px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--light); color: var(--dark); padding-bottom: 90px; }
+    body { background: var(--light); color: var(--dark); padding-bottom: 40px; }
 
     /* Üst Başlık */
     header {
-      background: linear-gradient(135deg, #1f2937, #374151);
-      color: #fff;
-      padding: 18px 16px;
+      background: #ffffff;
+      border-bottom: 4px solid var(--primary);
+      padding: 12px 16px;
       position: sticky;
       top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     }
     .header-inner {
-      max-width: 1100px;
+      max-width: 1150px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .brand h1 { font-size: 1.4rem; letter-spacing: 0.5px; }
-    .brand p { font-size: 0.85rem; color: #d1d5db; margin-top: 2px; }
-    .header-actions { display: flex; gap: 8px; align-items: center; }
-
-    .btn {
-      border: none;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-weight: 600;
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 0.5px;
       cursor: pointer;
-      font-size: 0.9rem;
-      transition: 0.2s;
+      user-select: none;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline { background: transparent; color: #fff; border: 1px solid #9ca3af; }
-    .btn-outline:hover { background: rgba(255,255,255,0.1); }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-wa {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-cart {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cart-badge {
+      background: #fff;
+      color: var(--primary);
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
 
     /* Arama ve Kategoriler */
-    .container { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
-    .toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
-    .search-input {
+    .controls {
+      max-width: 1150px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+    .search-box {
       width: 100%;
-      padding: 12px 14px;
+      padding: 10px 14px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 0.95rem;
       background: #fff;
+      margin-bottom: 10px;
     }
-    .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .cat-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
     .cat-btn {
       background: #fff;
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 20px;
+      color: var(--dark);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      font-weight: 600;
-      font-size: 0.85rem;
-      color: var(--dark);
     }
-    .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
-    /* Ürün Kartları */
+    /* Ana Alan */
+    main {
+      max-width: 1150px;
+      margin: 16px auto;
+      padding: 0 16px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .section-head h2 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      display: inline-block;
+      margin-right: 8px;
+    }
+    .status-pill {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .promo-pill {
+      background: #fff;
+      border: 1px solid var(--primary);
+      color: var(--primary-dark);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Ürün Grid (Masaüstü 4x4, Mobil 2 sütun) */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
     }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 600px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+
     .card {
-      background: #fff;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
@@ -100,499 +187,728 @@
     }
     .card img {
       width: 100%;
-      height: 150px;
+      height: 140px;
       object-fit: cover;
-      background: #eee;
+      background: #f3f4f6;
     }
-    .card-body { padding: 12px; display: flex; flex-direction: column; flex: 1; }
-    .card-cat { font-size: 0.72rem; color: var(--primary); font-weight: 700; text-transform: uppercase; }
-    .card-title { font-size: 1rem; font-weight: 700; margin: 4px 0; }
-    .card-desc { font-size: 0.82rem; color: #6b7280; margin-bottom: 8px; flex: 1; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
-    .price { font-size: 1.05rem; font-weight: 800; color: var(--dark); }
-
-    /* Sepet Alt Bar */
-    .cart-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: #111827;
-      color: #fff;
-      padding: 12px 16px;
+    .card-body {
+      padding: 10px;
       display: flex;
-      justify-content: center;
-      z-index: 40;
-      box-shadow: 0 -2px 12px rgba(0,0,0,0.2);
+      flex-direction: column;
+      flex: 1;
     }
-    .cart-bar-inner {
-      max-width: 1100px;
+    .card-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+    .card-desc {
+      font-size: 0.78rem;
+      color: #6b7280;
+      margin-bottom: 8px;
+      flex: 1;
+    }
+    .card-price {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .btn-add {
       width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .btn-add:hover { background: var(--primary-dark); }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 30px;
+      color: #6b7280;
+      font-weight: 600;
     }
 
-    /* Ayrı Modal Pencereler (Yönetici ve Sepet) */
-    .modal-backdrop {
+    /* Footer */
+    footer {
+      max-width: 1150px;
+      margin: 26px auto 0;
+      padding: 18px 16px 0;
+      border-top: 3px solid var(--primary);
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .foot-box h3 { color: var(--primary); margin-bottom: 6px; font-size: 1rem; }
+    .foot-box p { font-size: 0.88rem; margin-bottom: 4px; color: #374151; }
+    .admin-trigger {
+      text-align: center;
+      margin-top: 16px;
+    }
+    .admin-trigger button {
+      background: transparent;
+      border: 1px dashed #d1d5db;
+      color: #6b7280;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    /* Modallar */
+    .modal-bg {
+      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.6);
-      display: none;
-      align-items: center;
+      background: rgba(0,0,0,0.55);
+      z-index: 200;
       justify-content: center;
-      z-index: 100;
-      padding: 16px;
+      align-items: center;
+      padding: 12px;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-bg.open { display: flex; }
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 650px;
-      max-height: 90vh;
-      overflow-y: auto;
+      max-width: 540px;
+      max-height: 92vh;
       border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
-    .modal-header {
+    .admin-modal { max-width: 780px; }
+    .modal-head {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
     }
+    .modal-head h3 { font-size: 1rem; }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
     .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; }
-    .form-group input, .form-group select, .form-group textarea {
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+    .form-group input, .form-group textarea, .form-group select {
       width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
       border-radius: 8px;
       font-size: 0.9rem;
     }
-    .admin-list { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
-    .admin-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
+    .pay-opt {
+      display: block;
+      border: 1px solid #e5e7eb;
       border-radius: 8px;
-      gap: 8px;
-      flex-wrap: wrap;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .iban-card {
+      margin-top: 6px;
+      padding: 8px;
+      background: #fff7ed;
+      border: 1px dashed var(--primary);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      display: none;
     }
     .cart-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 8px 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #f3f4f6;
+      gap: 8px;
+      font-size: 0.88rem;
     }
-    .status-msg { font-size: 0.85rem; margin-top: 8px; font-weight: 600; }
-    .empty { text-align: center; padding: 40px 10px; color: #6b7280; grid-column: 1 / -1; }
+    .qty-btn {
+      background: #f3f4f6;
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 6px 12px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-logout {
+      margin-left: auto;
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .admin-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+    .btn-sm {
+      padding: 4px 8px;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>BULVAR YEMEK SALONU</h1>
-        <p>Çorlu / Tekirdağ • 0505 134 93 59</p>
-      </div>
-      <div class="header-actions">
-        <button class="btn btn-outline" id="openAdminBtn">Yönetici Girişi</button>
-      </div>
-    </div>
-  </header>
-
-  <div class="container">
-    <div class="toolbar">
-      <input type="text" id="searchInput" class="search-input" placeholder="Yemek veya içecek ara..." />
-      <div class="categories" id="categoryTabs"></div>
-    </div>
-    <div class="grid" id="productGrid">
-      <div class="empty">Menü yükleniyor...</div>
+<header>
+  <div class="header-inner">
+    <div class="brand" id="brandLogo" title="Yönetici girişi için 5 kez tıklayın">BULVAR YEMEK SALONU</div>
+    <div class="header-actions">
+      <a class="btn-wa" href="https://wa.me/905051349359" target="_blank">WhatsApp Hattı</a>
+      <button class="btn-cart" onclick="openModal('cartModal')">Sepetim <span class="cart-badge" id="cartCount">0</span></button>
     </div>
   </div>
+</header>
 
-  <!-- Alt Sepet Barı -->
-  <div class="cart-bar">
-    <div class="cart-bar-inner">
-      <div><strong id="cartCount">0</strong> ürün • Toplam: <strong id="cartTotal">0 ₺</strong></div>
-      <button class="btn btn-success" id="openCartBtn">Sepeti Gör & Sipariş Ver</button>
+<div class="controls">
+  <input type="text" id="searchInput" class="search-box" placeholder="Menüde yemek veya içecek ara..." />
+  <div class="cat-bar" id="categoryTabs"></div>
+</div>
+
+<main>
+  <div class="section-head">
+    <div>
+      <h2>Tüm Menü Çeşitleri</h2>
+      <span class="status-pill" id="dbStatusPill">Firebase Bağlanıyor...</span>
+    </div>
+    <span class="promo-pill">Her üründe 1 adet Ücretsiz İkram hakkı!</span>
+  </div>
+  <div class="grid" id="productGrid">
+    <div class="empty">Menü yükleniyor...</div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-box">
+      <h3>BULVAR YEMEK SALONU</h3>
+      <p>“Geleneksel Lezzetin Sıcak Adresi”</p>
+      <p>Yetkili: <strong>İsmail Sütçü</strong></p>
+    </div>
+    <div class="foot-box">
+      <h3>İletişim</h3>
+      <p>Telefon / WhatsApp: <strong>0505 134 93 59</strong></p>
+      <p>E-mail: <strong>ismailsutcu@yahoo.com.tr</strong></p>
+    </div>
+    <div class="foot-box">
+      <h3>Adres</h3>
+      <p>Reşadiye Mahallesi, Şehit Teğmen Yavuzer Cad. No:47 - Çorlu - Tekirdağ</p>
     </div>
   </div>
+  <div class="admin-trigger">
+    <button onclick="openModal('loginModal')">Yönetici Girişi</button>
+  </div>
+</footer>
 
-  <!-- Sepet Penceresi -->
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>Sepetim</h2>
-        <button class="btn btn-danger btn-sm" id="closeCartBtn">Kapat</button>
+<!-- Ücretsiz İkram Seçim Modalı -->
+<div class="modal-bg" id="freeModal">
+  <div class="modal" style="max-width:360px;">
+    <div class="modal-head">
+      <h3>🎁 Ücretsiz İkram (1 Seçim)</h3>
+      <button class="modal-close" onclick="closeModal('freeModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.86rem;margin-bottom:10px;" id="freeItemName"></p>
+      <label class="pay-opt"><input type="radio" name="freeOpt" value="Ekmek" checked> <strong>Ekmek</strong></label>
+      <label class="pay-opt"><input type="radio" name="freeOpt" value="Acı Biber / Turşu"> <strong>Acı Biber / Turşu</strong></label>
+      <label class="pay-opt"><input type="radio" name="freeOpt" value="Limon / Sos"> <strong>Limon / Sos</strong></label>
+      <label class="pay-opt"><input type="radio" name="freeOpt" value="İstemiyorum"> <strong>İstemiyorum</strong></label>
+      <button class="btn-add" style="margin-top:8px;" onclick="confirmAddToCart()">Sepete Ekle</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sepetim Modalı -->
+<div class="modal-bg" id="cartModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Sepetim ve Sipariş Bilgileri</h3>
+      <button class="modal-close" onclick="closeModal('cartModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="cartList"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:900;font-size:1.1rem;margin:12px 0;padding-top:10px;border-top:2px solid var(--primary);">
+        <span>Toplam:</span>
+        <span id="cartTotal">0,00 ₺</span>
       </div>
-      <div id="cartItems"></div>
-      <div style="margin-top:12px; font-size:1.1rem; font-weight:800; text-align:right;">
-        Genel Toplam: <span id="modalCartTotal">0 ₺</span>
-      </div>
-      <div class="form-group" style="margin-top:12px;">
-        <label>Ad Soyad</label>
-        <input type="text" id="custName" placeholder="Adınız Soyadınız" />
+
+      <h4 style="margin-bottom:8px;font-size:0.95rem;">📍 Teslimat & İletişim Bilgileri</h4>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="custName">Adınız Soyadınız *</label>
+          <input type="text" id="custName" placeholder="Örn: Ahmet Yılmaz">
+        </div>
+        <div class="form-group">
+          <label for="custPhone">Telefon Numaranız *</label>
+          <input type="tel" id="custPhone" placeholder="05XX XXX XX XX">
+        </div>
       </div>
       <div class="form-group">
-        <label>Adres veya Masa No</label>
-        <textarea id="custAddress" rows="2" placeholder="Teslimat adresi veya masa numarası"></textarea>
+        <label for="custAddress">Teslimat Adresi *</label>
+        <textarea id="custAddress" rows="2" placeholder="Mahalle, sokak, bina no, daire no ve tarif..."></textarea>
       </div>
       <div class="form-group">
-        <label>Sipariş Notu</label>
-        <input type="text" id="custNote" placeholder="Örn: Acısız olsun, çatal-kaşık eklensin" />
+        <label for="custNote">Sipariş Notu (İsteğe bağlı)</label>
+        <input type="text" id="custNote" placeholder="Örn: Soğansız olsun, zile basmayın...">
       </div>
-      <button class="btn btn-success" style="width:100%;" id="sendWhatsappBtn">WhatsApp ile Sipariş Gönder</button>
+
+      <h4 style="margin:12px 0 8px;font-size:0.95rem;">💳 Ödeme Seçenekleri:</h4>
+      <label class="pay-opt">
+        <input type="radio" name="payType" value="İyzico Link ile Ödeme" onchange="onPayChange()" checked>
+        <strong>İyzico Link ile Ödeme</strong>
+        <div id="iyzicoBox" style="margin-top:4px;font-size:0.8rem;color:#4b5563;">Siparişi WhatsApp'tan gönderdikten sonra toplam tutara özel İyzico ödeme linkiniz paylaşılacaktır.</div>
+      </label>
+      <label class="pay-opt">
+        <input type="radio" name="payType" value="Kredi Kart / Banka Kartı (Kapıda)" onchange="onPayChange()">
+        <strong>Kredi Kart / Banka Kartı (Kapıda)</strong>
+      </label>
+      <label class="pay-opt">
+        <input type="radio" name="payType" value="IBAN Havale / EFT" onchange="onPayChange()">
+        <strong>IBAN Havale / EFT</strong>
+        <div class="iban-card" id="ibanCard">
+          Alıcı: <strong>İSMAİL SÜTÇÜ</strong><br>
+          IBAN: <strong id="ibanText">TR43 0080 7002 6750 9715 3800 01</strong><br>
+          <button type="button" onclick="copyIban()" class="btn-sm" style="background:var(--primary-dark);margin-top:6px;">IBAN Kopyala</button>
+        </div>
+      </label>
+      <label class="pay-opt">
+        <input type="radio" name="payType" value="Teslimde Nakit Ödeme" onchange="onPayChange()">
+        <strong>Teslimde Nakit Ödeme</strong>
+      </label>
+
+      <button class="btn-add" style="background:var(--green);margin-top:10px;padding:11px;font-size:0.95rem;" onclick="sendOrderWhatsapp()">
+        Siparişi WhatsApp ile Gönder
+      </button>
     </div>
   </div>
+</div>
 
-  <!-- Yönetici Giriş & Panel Penceresi -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>Yönetici Paneli</h2>
-        <button class="btn btn-danger btn-sm" id="closeAdminBtn">Kapat</button>
+<!-- Yönetici Giriş Modalı -->
+<div class="modal-bg" id="loginModal">
+  <div class="modal" style="max-width:360px;">
+    <div class="modal-head">
+      <h3>Yönetici Girişi (Firebase)</h3>
+      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="adminEmail">Yönetici E-posta</label>
+        <input type="email" id="adminEmail" placeholder="ismailsutcu@yahoo.com.tr">
       </div>
-
-      <!-- Giriş Ekranı -->
-      <div id="adminLoginView">
-        <div class="form-group">
-          <label>E-posta Adresi</label>
-          <input type="email" id="adminEmail" placeholder="ornek@mail.com" />
-        </div>
-        <div class="form-group">
-          <label>Şifre</label>
-          <input type="password" id="adminPass" placeholder="Firebase şifreniz" />
-        </div>
-        <button class="btn btn-primary" style="width:100%;" id="loginBtn">Giriş Yap</button>
-        <div id="loginMsg" class="status-msg" style="color:var(--danger);"></div>
+      <div class="form-group">
+        <label for="adminPass">Yönetici Şifresi</label>
+        <input type="password" id="adminPass" placeholder="••••••••">
       </div>
-
-      <!-- Giriş Yapılmış Panel -->
-      <div id="adminPanelView" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <span id="adminUserLabel" style="font-size:0.85rem; color:#4b5563;"></span>
-          <button class="btn btn-danger btn-sm" id="logoutBtn">Çıkış Yap</button>
-        </div>
-
-        <h3 style="margin-bottom:8px; font-size:1rem;" id="formTitle">Yeni Ürün Ekle</h3>
-        <input type="hidden" id="editId" />
-        <div class="form-group">
-          <label>Ürün Adı</label>
-          <input type="text" id="pName" placeholder="Örn: Kuru Fasulye" />
-        </div>
-        <div class="form-group">
-          <label>Kategori</label>
-          <input type="text" id="pCat" placeholder="Örn: Sulu Yemekler, Çorbalar, İçecekler" />
-        </div>
-        <div class="form-group">
-          <label>Fiyat (₺)</label>
-          <input type="number" id="pPrice" placeholder="Örn: 140" />
-        </div>
-        <div class="form-group">
-          <label>Görsel Linki (İsteğe bağlı)</label>
-          <input type="text" id="pImg" placeholder="https://..." />
-        </div>
-        <div class="form-group">
-          <label>Açıklama</label>
-          <input type="text" id="pDesc" placeholder="Kısa açıklama" />
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-success" style="flex:1;" id="saveProductBtn">Kaydet</button>
-          <button class="btn btn-outline" style="color:#111; border-color:#ccc; display:none;" id="cancelEditBtn">Vazgeç</button>
-        </div>
-        <div id="adminMsg" class="status-msg"></div>
-
-        <h3 style="margin-top:18px; font-size:1rem;">Mevcut Ürünler</h3>
-        <div class="admin-list" id="adminProductList"></div>
-      </div>
+      <button class="btn-add" id="loginBtn">Giriş Yap</button>
+      <p id="loginMsg" style="margin-top:8px;font-size:0.84rem;text-align:center;"></p>
     </div>
   </div>
+</div>
 
-  <!-- Firebase Modülleri -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getDatabase, ref, onValue, push, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+<!-- Yönetim Paneli Modalı -->
+<div class="modal-bg" id="adminPanelModal">
+  <div class="modal admin-modal">
+    <div class="modal-head" style="background:#1f2937;">
+      <h3>BULVAR YEMEK SALONU - Yönetim Paneli</h3>
+      <button class="modal-close" onclick="closeModal('adminPanelModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="admin-tabs">
+        <button class="tab-btn active">Ürün & Menü Yönetimi</button>
+        <button class="btn-logout" id="logoutBtn">Çıkış Yap</button>
+      </div>
+      <h4 id="formProdTitle" style="margin-bottom:8px;">Yeni Ürün Ekle</h4>
+      <input type="hidden" id="editProdId">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Ürün Adı *</label>
+          <input type="text" id="pName" placeholder="Örn: Mercimek Çorbası">
+        </div>
+        <div class="form-group">
+          <label>Kategori *</label>
+          <input type="text" id="pCat" placeholder="Örn: Çorbalar">
+        </div>
+        <div class="form-group">
+          <label>Fiyat (₺) *</label>
+          <input type="number" id="pPrice" placeholder="Örn: 120">
+        </div>
+        <div class="form-group">
+          <label>Resim Linki (URL)</label>
+          <input type="text" id="pImg" placeholder="https://...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Açıklama</label>
+        <input type="text" id="pDesc" placeholder="Kısa ürün açıklaması">
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button class="btn-add" id="saveProdBtn" style="width:auto;padding:8px 18px;">Kaydet</button>
+        <button class="btn-add" id="cancelEditBtn" style="width:auto;padding:8px 14px;background:#6b7280;display:none;">İptal</button>
+      </div>
+      <p id="adminMsg" style="font-size:0.84rem;margin-bottom:10px;"></p>
+      <div id="adminProductList"></div>
+    </div>
+  </div>
+</div>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyCq-qIa1XrtLH-oJQxgKbQWTqdZEPxhSvU",
-      authDomain: "bulvar-yemek-salonu.firebaseapp.com",
-      databaseURL: "https://bulvar-yemek-salonu-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "bulvar-yemek-salonu",
-      storageBucket: "bulvar-yemek-salonu.firebasestorage.app",
-      messagingSenderId: "199021521975",
-      appId: "1:199021521975:web:3bfb35a3792373d8e3a3b2"
-    };
+<!-- Firebase Modülleri -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getDatabase, ref, onValue, push, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getDatabase(app);
-    const productsRef = ref(db,"bulvar_yemek_salonu/products");
+  const firebaseConfig = {
+    apiKey: "AIzaSyCq-qIa1XrtLH-oJQxgKbQWTqdZEPxhSvU",
+    authDomain: "bulvar-yemek-salonu.firebaseapp.com",
+    databaseURL: "https://bulvar-yemek-salonu-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "bulvar-yemek-salonu",
+    storageBucket: "bulvar-yemek-salonu.firebasestorage.app",
+    messagingSenderId: "199021521975",
+    appId: "1:199021521975:web:3bfb35a3792373d8e3a3b2"
+  };
 
-    let products = [];
-    let activeCategory = "Tümü";
-    let cart = {};
-    const WHATSAPP_NO = "905051349359";
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+  const productsRef = ref(db, "bizim_sofra/products");
 
-    // DOM Referansları
-    const productGrid = document.getElementById("productGrid");
-    const categoryTabs = document.getElementById("categoryTabs");
-    const searchInput = document.getElementById("searchInput");
+  const WHATSAPP_NO = "905051349359";
+  let products = [];
+  let activeCategory = "Tümü";
+  let cart = [];
+  let pendingProduct = null;
 
-    // Verileri Canlı Dinle
-    onValue(productsRef, (snapshot) => {
-      const data = snapshot.val();
-      products = [];
-      if (data) {
-        Object.keys(data).forEach((key) => {
-          products.push({ id: key, ...data[key] });
-        });
-      }
-      renderCategories();
-      renderProducts();
-      renderAdminList();
-    }, (err) => {
-      productGrid.innerHTML = `<div class="empty">Veri okuma hatası: ${err.message}</div>`;
+  const statusPill = document.getElementById("dbStatusPill");
+  const productGrid = document.getElementById("productGrid");
+  const categoryTabs = document.getElementById("categoryTabs");
+  const searchInput = document.getElementById("searchInput");
+
+  // Modal fonksiyonlarını global yap
+  window.openModal = (id) => document.getElementById(id).classList.add("open");
+  window.closeModal = (id) => document.getElementById(id).classList.remove("open");
+
+  // Logoya 5 kez tıklayınca giriş aç
+  let logoClicks = 0;
+  document.getElementById("brandLogo").addEventListener("click", () => {
+    logoClicks++;
+    if (logoClicks >= 5) { logoClicks = 0; openModal("loginModal"); }
+    setTimeout(() => logoClicks = 0, 2000);
+  });
+
+  // Firebase Canlı Veri Dinleme
+  onValue(productsRef, (snapshot) => {
+    const data = snapshot.val();
+    products = [];
+    if (data) {
+      Object.keys(data).forEach((key) => {
+        products.push({ id: key, ...data[key] });
+      });
+    }
+    statusPill.textContent = "Canlı Bağlı ✓";
+    statusPill.style.background = "#ecfdf5";
+    statusPill.style.color = "#065f46";
+    renderCategories();
+    renderProducts();
+    renderAdminList();
+  }, (err) => {
+    statusPill.textContent = "Bağlantı Hatası!";
+    statusPill.style.background = "#fef2f2";
+    statusPill.style.color = "#991b1b";
+    productGrid.innerHTML = `<div class="empty">Veri okuma hatası: ${err.message}</div>`;
+  });
+
+  function renderCategories() {
+    const cats = ["Tümü", ...new Set(products.map(p => p.category).filter(Boolean))];
+    categoryTabs.innerHTML = cats.map(c =>
+      `<button class="cat-btn ${c === activeCategory ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
+    ).join("");
+  }
+  window.setCat = (c) => { activeCategory = c; renderCategories(); renderProducts(); };
+
+  searchInput.addEventListener("input", renderProducts);
+
+  function renderProducts() {
+    const q = searchInput.value.trim().toLowerCase();
+    const list = products.filter(p => {
+      const catOk = activeCategory === "Tümü" || p.category === activeCategory;
+      const qOk = !q || (p.name || "").toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q);
+      return catOk && qOk;
     });
-
-    function renderCategories() {
-      const cats = ["Tümü", ...new Set(products.map(p => p.category).filter(Boolean))];
-      categoryTabs.innerHTML = cats.map(c => `
-        <button class="cat-btn ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>
-      `).join("");
-      categoryTabs.querySelectorAll("button").forEach(btn => {
-        btn.onclick = () => {
-          activeCategory = btn.dataset.cat;
-          renderCategories();
-          renderProducts();
-        };
-      });
+    if (!list.length) {
+      productGrid.innerHTML = `<div class="empty">Bu kategoride ürün bulunamadı.</div>`;
+      return;
     }
+    productGrid.innerHTML = list.map(p => `
+      <div class="card">
+        <img src="${p.img || p.image || 'https://via.placeholder.com/300x180?text=BULVAR+YEMEK'}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x180?text=BULVAR+YEMEK'">
+        <div class="card-body">
+          <div class="card-title">${p.name}</div>
+          <div class="card-desc">${p.desc || ""}</div>
+          <div class="card-price">${Number(p.price).toFixed(0)} ₺</div>
+          <button class="btn-add" onclick="selectProduct('${p.id}')">Sepete Ekle</button>
+        </div>
+      </div>
+    `).join("");
+  }
 
-    function renderProducts() {
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = products.filter(p => {
-        const matchCat = activeCategory === "Tümü" || p.category === activeCategory;
-        const matchQ = !q || (p.name || "").toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
+  window.selectProduct = (id) => {
+    const prod = products.find(p => p.id === id);
+    if (!prod) return;
+    pendingProduct = prod;
+    document.getElementById("freeItemName").textContent = prod.name + " için ücretsiz ikramınızı seçin:";
+    openModal("freeModal");
+  };
 
-      if (filtered.length === 0) {
-        productGrid.innerHTML = `<div class="empty">Henüz ürün eklenmemiş veya aramanızla eşleşen yemek yok.</div>`;
-        return;
-      }
+  window.confirmAddToCart = () => {
+    if (!pendingProduct) return;
+    const freeChoice = document.querySelector('input[name="freeOpt"]:checked').value;
+    const existing = cart.find(i => i.id === pendingProduct.id && i.free === freeChoice);
+    if (existing) existing.qty++;
+    else cart.push({ id: pendingProduct.id, name: pendingProduct.name, price: Number(pendingProduct.price), free: freeChoice, qty: 1 });
+    updateCartUI();
+    closeModal("freeModal");
+  };
 
-      productGrid.innerHTML = filtered.map(p => `
-        <div class="card">
-          ${p.image ? `<img src="${p.image}" alt="${p.name}" />` : `<div style="height:120px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:0.85rem;">Bulvar Yemek</div>`}
-          <div class="card-body">
-            <div class="card-cat">${p.category || "Menü"}</div>
-            <div class="card-title">${p.name}</div>
-            <div class="card-desc">${p.desc || ""}</div>
-            <div class="card-footer">
-              <div class="price">${Number(p.price)} ₺</div>
-              <button class="btn btn-primary btn-sm" data-add="${p.id}">Sepete Ekle</button>
-            </div>
+  function updateCartUI() {
+    const count = cart.reduce((a, b) => a + b.qty, 0);
+    document.getElementById("cartCount").textContent = count;
+    const list = document.getElementById("cartList");
+    if (!cart.length) {
+      list.innerHTML = `<p style="text-align:center;color:#6b7280;padding:12px;">Sepetiniz boş.</p>`;
+      document.getElementById("cartTotal").textContent = "0,00 ₺";
+      return;
+    }
+    let total = 0;
+    list.innerHTML = cart.map((item, idx) => {
+      const sub = item.price * item.qty;
+      total += sub;
+      return `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong><br>
+            <small style="color:#6b7280;">İkram: ${item.free} • ${item.price} ₺</small>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+            <strong>${item.qty}</strong>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            <strong style="min-width:55px;text-align:right;">${sub} ₺</strong>
           </div>
         </div>
-      `).join("");
+      `;
+    }).join("");
+    document.getElementById("cartTotal").textContent = total.toFixed(2) + " ₺";
+  }
+  window.changeQty = (idx, d) => {
+    cart[idx].qty += d;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    updateCartUI();
+  };
 
-      productGrid.querySelectorAll("[data-add]").forEach(btn => {
-        btn.onclick = () => addToCart(btn.dataset.add);
-      });
+  window.onPayChange = () => {
+    const val = document.querySelector('input[name="payType"]:checked').value;
+    document.getElementById("ibanCard").style.display = val.includes("IBAN") ? "block" : "none";
+    document.getElementById("iyzicoBox").style.display = val.includes("İyzico") ? "block" : "none";
+  };
+
+  window.copyIban = () => {
+    navigator.clipboard.writeText("TR43 0080 7002 6750 9715 3800 01");
+    alert("IBAN kopyalandı!");
+  };
+
+  window.sendOrderWhatsapp = () => {
+    if (!cart.length) return alert("Sepetiniz boş!");
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const addr = document.getElementById("custAddress").value.trim();
+    const note = document.getElementById("custNote").value.trim();
+    const pay = document.querySelector('input[name="payType"]:checked').value;
+    if (!name || !phone || !addr) return alert("Lütfen ad, telefon ve adres bilgilerinizi doldurun.");
+
+    let total = 0;
+    let msg = `*YENİ SİPARİŞ - BULVAR YEMEK SALONU*\n\n`;
+    cart.forEach(i => {
+      const sub = i.price * i.qty;
+      total += sub;
+      msg += `• ${i.qty}x ${i.name} (İkram: ${i.free}) = ${sub} ₺\n`;
+    });
+    msg += `\n*Toplam:* ${total.toFixed(2)} ₺\n`;
+    msg += `*Ödeme:* ${pay}\n\n`;
+    msg += `*Ad Soyad:* ${name}\n*Telefon:* ${phone}\n*Adres:* ${addr}\n`;
+    if (note) msg += `*Not:* ${note}\n`;
+
+    window.open(`https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(msg)}`, "_blank");
+  };
+
+  // Admin Giriş / Çıkış
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      closeModal("loginModal");
+      openModal("adminPanelModal");
     }
+  });
 
-    searchInput.addEventListener("input", renderProducts);
-
-    // Sepet İşlemleri
-    function addToCart(id) {
-      cart[id] = (cart[id] || 0) + 1;
-      updateCartUI();
+  document.getElementById("loginBtn").onclick = async () => {
+    const email = document.getElementById("adminEmail").value.trim();
+    const pass = document.getElementById("adminPass").value;
+    const msg = document.getElementById("loginMsg");
+    msg.textContent = "Giriş yapılıyor...";
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+      msg.textContent = "";
+    } catch (e) {
+      msg.style.color = "var(--danger)";
+      msg.textContent = "Hata: E-posta veya şifre yanlış.";
     }
+  };
+  document.getElementById("logoutBtn").onclick = () => {
+    signOut(auth);
+    closeModal("adminPanelModal");
+  };
 
-    function changeQty(id, delta) {
-      cart[id] = (cart[id] || 0) + delta;
-      if (cart[id] <= 0) delete cart[id];
-      updateCartUI();
+  // Admin Ürün CRUD
+  const editProdId = document.getElementById("editProdId");
+  const pName = document.getElementById("pName");
+  const pCat = document.getElementById("pCat");
+  const pPrice = document.getElementById("pPrice");
+  const pImg = document.getElementById("pImg");
+  const pDesc = document.getElementById("pDesc");
+  const adminMsg = document.getElementById("adminMsg");
+  const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+  function resetForm() {
+    editProdId.value = "";
+    pName.value = ""; pCat.value = ""; pPrice.value = ""; pImg.value = ""; pDesc.value = "";
+    document.getElementById("formProdTitle").textContent = "Yeni Ürün Ekle";
+    cancelEditBtn.style.display = "none";
+  }
+  cancelEditBtn.onclick = resetForm;
+
+  document.getElementById("saveProdBtn").onclick = async () => {
+    const name = pName.value.trim();
+    const price = Number(pPrice.value);
+    if (!name || !price) {
+      adminMsg.style.color = "var(--danger)";
+      adminMsg.textContent = "Ürün adı ve fiyat zorunludur.";
+      return;
     }
-
-    function updateCartUI() {
-      let count = 0;
-      let total = 0;
-      const itemsHtml = [];
-      Object.keys(cart).forEach(id => {
-        const p = products.find(x => x.id === id);
-        if (!p) return;
-        const qty = cart[id];
-        count += qty;
-        total += Number(p.price) * qty;
-        itemsHtml.push(`
-          <div class="cart-item">
-            <div><strong>${p.name}</strong><br><small>${p.price} ₺ x ${qty} = ${Number(p.price) * qty} ₺</small></div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-sm" style="background:#e5e7eb;" data-dec="${id}">-</button>
-              <button class="btn btn-sm" style="background:#e5e7eb;" data-inc="${id}">+</button>
-            </div>
-          </div>
-        `);
-      });
-      document.getElementById("cartCount").textContent = count;
-      document.getElementById("cartTotal").textContent = total + " ₺";
-      document.getElementById("modalCartTotal").textContent = total + " ₺";
-      const cartItemsEl = document.getElementById("cartItems");
-      cartItemsEl.innerHTML = itemsHtml.length ? itemsHtml.join("") : "<p style='color:#6b7280;'>Sepetiniz boş.</p>";
-      cartItemsEl.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => changeQty(b.dataset.dec, -1));
-      cartItemsEl.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => changeQty(b.dataset.inc, 1));
-    }
-
-    document.getElementById("sendWhatsappBtn").onclick = () => {
-      const ids = Object.keys(cart);
-      if (!ids.length) return alert("Sepetiniz boş.");
-      const name = document.getElementById("custName").value.trim() || "-";
-      const addr = document.getElementById("custAddress").value.trim() || "-";
-      const note = document.getElementById("custNote").value.trim() || "-";
-      let total = 0;
-      let msg = `*BULVAR YEMEK SALONU SİPARİŞ*\n\n`;
-      ids.forEach(id => {
-        const p = products.find(x => x.id === id);
-        if (!p) return;
-        const qty = cart[id];
-        total += Number(p.price) * qty;
-        msg += `• ${p.name} x ${qty} = ${Number(p.price) * qty} ₺\n`;
-      });
-      msg += `\n*Toplam:* ${total} ₺\n*Müşteri:* ${name}\n*Adres/Masa:* ${addr}\n*Not:* ${note}`;
-      window.open(`https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(msg)}`, "_blank");
+    const payload = {
+      name,
+      category: pCat.value.trim() || "Genel",
+      price,
+      img: pImg.value.trim(),
+      desc: pDesc.value.trim()
     };
-
-    // Modallar
-    const cartModal = document.getElementById("cartModal");
-    const adminModal = document.getElementById("adminModal");
-    document.getElementById("openCartBtn").onclick = () => { updateCartUI(); cartModal.classList.add("open"); };
-    document.getElementById("closeCartBtn").onclick = () => cartModal.classList.remove("open");
-    document.getElementById("openAdminBtn").onclick = () => adminModal.classList.add("open");
-    document.getElementById("closeAdminBtn").onclick = () => adminModal.classList.remove("open");
-
-    // Auth Takibi
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        document.getElementById("adminLoginView").style.display = "none";
-        document.getElementById("adminPanelView").style.display = "block";
-        document.getElementById("adminUserLabel").textContent = "Giriş: " + user.email;
+    try {
+      if (editProdId.value) {
+        await set(ref(db, "bizim_sofra/products/" + editProdId.value), payload);
+        adminMsg.textContent = "Ürün güncellendi.";
       } else {
-        document.getElementById("adminLoginView").style.display = "block";
-        document.getElementById("adminPanelView").style.display = "none";
+        await push(productsRef, payload);
+        adminMsg.textContent = "Yeni ürün eklendi.";
       }
-    });
-
-    document.getElementById("loginBtn").onclick = async () => {
-      const email = document.getElementById("adminEmail").value.trim();
-      const pass = document.getElementById("adminPass").value;
-      const loginMsg = document.getElementById("loginMsg");
-      loginMsg.textContent = "Giriş yapılıyor...";
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        loginMsg.textContent = "";
-      } catch (e) {
-        loginMsg.textContent = "Hata: E-posta veya şifre yanlış.";
-      }
-    };
-
-    document.getElementById("logoutBtn").onclick = () => signOut(auth);
-
-    // Ürün Ekle / Düzenle / Sil
-    const editId = document.getElementById("editId");
-    const pName = document.getElementById("pName");
-    const pCat = document.getElementById("pCat");
-    const pPrice = document.getElementById("pPrice");
-    const pImg = document.getElementById("pImg");
-    const pDesc = document.getElementById("pDesc");
-    const adminMsg = document.getElementById("adminMsg");
-    const cancelEditBtn = document.getElementById("cancelEditBtn");
-
-    function resetForm() {
-      editId.value = "";
-      pName.value = ""; pCat.value = ""; pPrice.value = ""; pImg.value = ""; pDesc.value = "";
-      document.getElementById("formTitle").textContent = "Yeni Ürün Ekle";
-      cancelEditBtn.style.display = "none";
+      adminMsg.style.color = "var(--green)";
+      resetForm();
+    } catch (e) {
+      adminMsg.style.color = "var(--danger)";
+      adminMsg.textContent = "Kaydetme hatası: " + e.message;
     }
-    cancelEditBtn.onclick = resetForm;
+  };
 
-    document.getElementById("saveProductBtn").onclick = async () => {
-      const name = pName.value.trim();
-      const price = Number(pPrice.value);
-      if (!name || !price) {
-        adminMsg.style.color = "var(--danger)";
-        adminMsg.textContent = "Ürün adı ve fiyat zorunludur.";
-        return;
-      }
-      const payload = {
-        name,
-        category: pCat.value.trim() || "Genel",
-        price,
-        image: pImg.value.trim(),
-        desc: pDesc.value.trim()
-      };
-      try {
-        if (editId.value) {
-          await set(ref(db,"bulvar_yemek_salonu/products") + editId.value), payload);
-          adminMsg.textContent = "Ürün güncellendi.";
-        } else {
-          await push(productsRef, payload);
-          adminMsg.textContent = "Ürün eklendi.";
-        }
-        adminMsg.style.color = "var(--success)";
-        resetForm();
-      } catch (e) {
-        adminMsg.style.color = "var(--danger)";
-        adminMsg.textContent = "Kaydetme hatası: " + e.message;
-      }
-    };
-
-    function renderAdminList() {
-      const list = document.getElementById("adminProductList");
-      if (!products.length) {
-        list.innerHTML = "<small style='color:#6b7280;'>Henüz ürün yok.</small>";
-        return;
-      }
-      list.innerHTML = products.map(p => `
-        <div class="admin-item">
-          <div><strong>${p.name}</strong> (${p.category}) — <strong>${p.price} ₺</strong></div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn btn-primary btn-sm" data-edit="${p.id}">Düzenle</button>
-            <button class="btn btn-danger btn-sm" data-del="${p.id}">Sil</button>
-          </div>
+  function renderAdminList() {
+    const list = document.getElementById("adminProductList");
+    if (!products.length) {
+      list.innerHTML = `<small style="color:#6b7280;">Henüz ürün yok.</small>`;
+      return;
+    }
+    list.innerHTML = products.map(p => `
+      <div class="admin-list-item">
+        <div><strong>${p.name}</strong> (${p.category}) - <strong>${p.price} ₺</strong></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-sm" style="background:var(--primary);" onclick="editProd('${p.id}')">Düzenle</button>
+          <button class="btn-sm" style="background:var(--danger);" onclick="delProd('${p.id}')">Sil</button>
         </div>
-      `).join("");
+      </div>
+    `).join("");
+  }
 
-      list.querySelectorAll("[data-edit]").forEach(btn => {
-        btn.onclick = () => {
-          const p = products.find(x => x.id === btn.dataset.edit);
-          if (!p) return;
-          editId.value = p.id;
-          pName.value = p.name || "";
-          pCat.value = p.category || "";
-          pPrice.value = p.price || "";
-          pImg.value = p.image || "";
-          pDesc.value = p.desc || "";
-          document.getElementById("formTitle").textContent = "Ürünü Düzenle";
-          cancelEditBtn.style.display = "inline-block";
-        };
-      });
+  window.editProd = (id) => {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    editProdId.value = id;
+    pName.value = p.name || "";
+    pCat.value = p.category || "";
+    pPrice.value = p.price || "";
+    pImg.value = p.img || p.image || "";
+    pDesc.value = p.desc || "";
+    document.getElementById("formProdTitle").textContent = "Ürünü Düzenle";
+    cancelEditBtn.style.display = "inline-block";
+  };
 
-      list.querySelectorAll("[data-del]").forEach(btn => {
-        btn.onclick = async () => {
-          if (confirm("Bu ürünü silmek istediğine emin misin?")) {
-            await remove(ref(db,"bulvar_yemek_salonu/products") + btn.dataset.del));
-          }
-        };
-      });
-    }
-  </script>
+  window.delProd = async (id) => {
+    if (!confirm("Bu ürünü silmek istediğine emin misin?")) return;
+    await remove(ref(db, "bizim_sofra/products/" + id));
+  };
+
+  updateCartUI();
+</script>
 </body>
 </html>
