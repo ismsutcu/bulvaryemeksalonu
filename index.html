@@ -588,7 +588,7 @@
       list.querySelectorAll("[data-del]").forEach(btn => {
         btn.onclick = async () => {
           if (confirm("Bu ürünü silmek istediğine emin misin?")) {
-            await remove(ref(db, "menu/" + btn.dataset.del));
+            await remove(ref(db, "products/" + btn.dataset.del));
           }
         };
       });
