@@ -259,6 +259,36 @@
       border-radius: 8px;
       font-size: 0.9rem;
     }
+    .ikram-group {
+      border: 1px solid var(--border);
+      background: #fff7ed;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .ikram-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .ikram-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .ikram-choice {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
     .pay-opt {
       display: flex;
       align-items: center;
@@ -359,7 +389,7 @@
       <h2>Tüm Menü Çeşitleri</h2>
       <span class="status-pill" id="dbStatusPill">Firebase Bağlanıyor...</span>
     </div>
-    <span class="promo-pill">Her üründe 1 adet Ücretsiz İkram hakkı!</span>
+    <span class="promo-pill">Ücretsiz İkramlar: Ekmek, Çoban Salata, Piyaz</span>
   </div>
   <div class="grid" id="productGrid">
     <div class="empty">Menü yükleniyor...</div>
@@ -390,18 +420,39 @@
 
 <!-- Ücretsiz İkram Seçim Modalı -->
 <div class="modal-bg" id="freeModal">
-  <div class="modal" style="max-width:360px;">
+  <div class="modal" style="max-width:390px;">
     <div class="modal-head">
-      <h3>🎁 Ücretsiz İkram (1 Seçim)</h3>
+      <h3>🎁 Ücretsiz İkram Seçimi</h3>
       <button type="button" class="modal-close" data-close="freeModal">&times;</button>
     </div>
     <div class="modal-body">
       <p style="font-size:0.9rem;font-weight:700;margin-bottom:10px;color:#1f2937;" id="freeItemName"></p>
-      <label class="pay-opt"><input type="radio" name="freeOpt" value="Ekmek" checked> <strong>Ekmek</strong></label>
-      <label class="pay-opt"><input type="radio" name="freeOpt" value="Acı Biber / Turşu"> <strong>Acı Biber / Turşu</strong></label>
-      <label class="pay-opt"><input type="radio" name="freeOpt" value="Limon / Sos"> <strong>Limon / Sos</strong></label>
-      <label class="pay-opt"><input type="radio" name="freeOpt" value="İstemiyorum"> <strong>İstemiyorum</strong></label>
-      <button type="button" class="btn-add" id="confirmAddBtn" style="margin-top:8px;padding:11px;font-size:0.95rem;">Sepete Ekle</button>
+
+      <div class="ikram-group">
+        <div class="ikram-title">1 - Ekmek</div>
+        <div class="ikram-row">
+          <label class="ikram-choice"><input type="radio" name="ikramEkmek" value="İstiyorum" checked> İstiyorum</label>
+          <label class="ikram-choice"><input type="radio" name="ikramEkmek" value="İstemiyorum"> İstemiyorum</label>
+        </div>
+      </div>
+
+      <div class="ikram-group">
+        <div class="ikram-title">2 - Çoban Salata</div>
+        <div class="ikram-row">
+          <label class="ikram-choice"><input type="radio" name="ikramSalata" value="Soğanlı" checked> Soğanlı</label>
+          <label class="ikram-choice"><input type="radio" name="ikramSalata" value="Soğansız"> Soğansız</label>
+        </div>
+      </div>
+
+      <div class="ikram-group">
+        <div class="ikram-title">3 - Piyaz</div>
+        <div class="ikram-row">
+          <label class="ikram-choice"><input type="radio" name="ikramPiyaz" value="Soğanlı" checked> Soğanlı</label>
+          <label class="ikram-choice"><input type="radio" name="ikramPiyaz" value="Soğansız"> Soğansız</label>
+        </div>
+      </div>
+
+      <button type="button" class="btn-add" id="confirmAddBtn" style="margin-top:6px;padding:11px;font-size:0.95rem;">Sepete Ekle</button>
     </div>
   </div>
 </div>
@@ -666,19 +717,22 @@
       `;
       card.querySelector(".btn-add").addEventListener("click", () => {
         pendingProduct = p;
-        document.getElementById("freeItemName").textContent = (p.name || "Ürün") + " için ücretsiz ikramınızı seçin:";
+        document.getElementById("freeItemName").textContent = (p.name || "Ürün") + " için ikram tercihlerinizi seçin:";
         openModal("freeModal");
       });
       productGrid.appendChild(card);
     });
   }
 
-  // Ücretsiz ikram onaylayıp sepete ekleme
+  // Ücretsiz ikramları onaylayıp sepete ekleme
   document.getElementById("confirmAddBtn").addEventListener("click", () => {
     if (!pendingProduct) return;
-    const checked = document.querySelector('input[name="freeOpt"]:checked');
-    const freeChoice = checked ? checked.value : "Ekmek";
-    const existing = cart.find(i => i.id === pendingProduct.id && i.free === freeChoice);
+    const ekmek = document.querySelector('input[name="ikramEkmek"]:checked').value;
+    const salata = document.querySelector('input[name="ikramSalata"]:checked').value;
+    const piyaz = document.querySelector('input[name="ikramPiyaz"]:checked').value;
+    const freeSummary = `Ekmek: ${ekmek} | Çoban Salata: ${salata} | Piyaz: ${piyaz}`;
+
+    const existing = cart.find(i => i.id === pendingProduct.id && i.free === freeSummary);
     if (existing) {
       existing.qty++;
     } else {
@@ -686,7 +740,7 @@
         id: pendingProduct.id,
         name: pendingProduct.name,
         price: Number(pendingProduct.price || 0),
-        free: freeChoice,
+        free: freeSummary,
         qty: 1
       });
     }
@@ -714,7 +768,7 @@
       row.innerHTML = `
         <div>
           <strong>${item.name}</strong><br>
-          <small style="color:#6b7280;">İkram: ${item.free} • ${item.price} ₺</small>
+          <small style="color:#6b7280;">${item.free} • ${item.price} ₺</small>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
           <button type="button" class="qty-btn minus">-</button>
@@ -765,7 +819,7 @@
     cart.forEach(i => {
       const sub = i.price * i.qty;
       total += sub;
-      msg += `• ${i.qty}x ${i.name} (İkram: ${i.free}) = ${sub} ₺\n`;
+      msg += `• ${i.qty}x ${i.name} (${i.free}) = ${sub} ₺\n`;
     });
     msg += `\n*Toplam:* ${total.toFixed(2)} ₺\n`;
     msg += `*Ödeme:* ${pay}\n\n`;
