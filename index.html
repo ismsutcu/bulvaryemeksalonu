@@ -889,7 +889,7 @@
       desc: pDesc.value.trim()
     };
     try {
-      if (editProdId.value) {
+      if (editProdId.value) = p.id; {
         await set(ref(db, "bizim_sofra/products/" + editProdId.value), payload);
         adminMsg.textContent = "Ürün güncellendi.";
       } else {
