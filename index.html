@@ -653,7 +653,7 @@
     products = [];
     if (data) {
       Object.keys(data).forEach((key) => {
-        products.push({ id: key, ...data[key] });
+        products.push({ ...data[key],id.key });
       });
     }
     statusPill.textContent = "Canlı Bağlı ✓";
