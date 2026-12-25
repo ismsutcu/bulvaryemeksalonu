@@ -272,16 +272,8 @@
       color: var(--primary-dark);
       margin-bottom: 6px;
     }
-    .ikram-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .ikram-col {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .ikram-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ikram-col { display: flex; flex-direction: column; gap: 6px; }
     .ikram-choice {
       display: flex;
       align-items: center;
@@ -371,7 +363,7 @@
 </head>
 <body>
 
-<div id="toast">Ürün sepete eklendi!</div>
+<div id="toast">İşlem başarılı!</div>
 
 <header>
   <div class="header-inner">
@@ -616,6 +608,7 @@
   let activeCategory = "Tümü";
   let cart = [];
   let pendingProduct = null;
+  let currentEditId = null;
 
   const statusPill = document.getElementById("dbStatusPill");
   const productGrid = document.getElementById("productGrid");
@@ -632,7 +625,6 @@
     setTimeout(() => { t.style.display = "none"; }, 2000);
   }
 
-  // Modal aç/kapat butonları
   document.getElementById("openCartBtn").addEventListener("click", () => openModal("cartModal"));
   document.getElementById("openLoginBtn").addEventListener("click", () => openModal("loginModal"));
   document.querySelectorAll("[data-close]").forEach(btn => {
@@ -647,13 +639,13 @@
     setTimeout(() => logoClicks = 0, 2000);
   });
 
-  // Firebase Canlı Veri Dinleme
+  // Firebase Canlı Veri Dinleme (id: key SONA alındı, gerçek anahtar her zaman öncelikli!)
   onValue(productsRef, (snapshot) => {
     const data = snapshot.val();
     products = [];
     if (data) {
       Object.keys(data).forEach((key) => {
-        products.push({ ...data[key],id.key });
+        products.push({ ...data[key], id: key });
       });
     }
     statusPill.textContent = "Canlı Bağlı ✓";
@@ -866,9 +858,11 @@
   const cancelEditBtn = document.getElementById("cancelEditBtn");
 
   function resetForm() {
+    currentEditId = null;
     editProdId.value = "";
     pName.value = ""; pCat.value = ""; pPrice.value = ""; pImg.value = ""; pDesc.value = "";
     document.getElementById("formProdTitle").textContent = "Yeni Ürün Ekle";
+    document.getElementById("saveProdBtn").textContent = "Kaydet";
     cancelEditBtn.style.display = "none";
   }
   cancelEditBtn.addEventListener("click", resetForm);
@@ -889,12 +883,13 @@
       desc: pDesc.value.trim()
     };
     try {
-      if (editProdId.value) = p.id; {
-        await set(ref(db, "bizim_sofra/products/" + editProdId.value), payload);
-        adminMsg.textContent = "Ürün güncellendi.";
+      const targetId = currentEditId || editProdId.value.trim();
+      if (targetId) {
+        await set(ref(db, "bizim_sofra/products/" + targetId), payload);
+        adminMsg.textContent = "✓ Ürün güncellendi (yeni ürün eklenmedi).";
       } else {
         await push(productsRef, payload);
-        adminMsg.textContent = "Yeni ürün eklendi.";
+        adminMsg.textContent = "✓ Yeni ürün eklendi.";
       }
       adminMsg.style.color = "var(--green)";
       resetForm();
@@ -922,14 +917,17 @@
         </div>
       `;
       item.querySelector(".edit-b").addEventListener("click", () => {
+        currentEditId = p.id;
         editProdId.value = p.id;
         pName.value = p.name || "";
         pCat.value = p.category || "";
         pPrice.value = p.price || "";
         pImg.value = p.img || p.image || "";
         pDesc.value = p.desc || "";
-        document.getElementById("formProdTitle").textContent = "Ürünü Düzenle";
+        document.getElementById("formProdTitle").textContent = "Ürünü Düzenle (" + (p.name || "") + ")";
+        document.getElementById("saveProdBtn").textContent = "Güncelle";
         cancelEditBtn.style.display = "inline-block";
+        document.querySelector(".admin-modal .modal-body").scrollTop = 0;
       });
       item.querySelector(".del-b").addEventListener("click", async () => {
         if (!confirm("Bu ürünü silmek istediğine emin misin?")) return;
