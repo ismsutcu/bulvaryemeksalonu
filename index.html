@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -155,17 +154,37 @@
       flex-direction: column;
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
-    .card img {display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: contain;
-    object-position: center;
-    background: #ff6500;
-    filter: none;
-    opacity: 1;  }
+    .card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      object-position: center;
+      background: #ff6500;
+      filter: none;
+      opacity: 1;
+    }
     .card-body { padding: 10px; display: flex; flex-direction: column; flex: 1; }
-    .card-title { font-weight: 800; font-size: 0.96rem; margin-bottom: 4px; }
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .card-title { font-weight: 800; font-size: 0.96rem; }
+    .btn-free-badge {
+      background: #fef3c7;
+      border: 1px solid var(--primary);
+      color: var(--primary-dark);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-free-badge:hover { background: #fde68a; }
     .card-desc { font-size: 0.78rem; color: #6b7280; margin-bottom: 8px; flex: 1; }
     .card-price { font-size: 1.08rem; font-weight: 900; color: var(--primary); margin-bottom: 8px; }
     .btn-add {
@@ -280,8 +299,16 @@
       color: var(--primary-dark);
       margin-bottom: 6px;
     }
-    .ikram-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .ikram-col { display: flex; flex-direction: column; gap: 6px; }
+    .ikram-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .ikram-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .ikram-subbox {
+      margin-top: 8px;
+      padding: 8px;
+      background: #fff;
+      border: 1px dashed var(--primary);
+      border-radius: 8px;
+      display: none;
+    }
     .ikram-choice {
       display: flex;
       align-items: center;
@@ -289,8 +316,8 @@
       background: #fff;
       border: 1px solid #e5e7eb;
       border-radius: 8px;
-      padding: 8px;
-      font-size: 0.86rem;
+      padding: 7px 8px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -371,7 +398,7 @@
 </head>
 <body>
 
-<div id="toast">İşlem başarılı!</div>
+<div id="toast">Ürün sepete eklendi!</div>
 
 <header>
   <div class="header-inner">
@@ -394,7 +421,7 @@
       <h2>Tüm Menü Çeşitleri</h2>
       <span class="status-pill" id="dbStatusPill">Firebase Bağlanıyor...</span>
     </div>
-    <span class="promo-pill">Ekmek + 1 adet Salata veya Piyaz İkram!</span>
+    <span class="promo-pill">Ekmek + 1 adet Salata, Piyaz veya İçecek İkram!</span>
   </div>
   <div class="grid" id="productGrid">
     <div class="empty">Menü yükleniyor...</div>
@@ -423,36 +450,57 @@
   </div>
 </footer>
 
-<!-- Ücretsiz İkram Seçim Modalı -->
+<!-- Ücretsiz Seçenekler Modalı -->
 <div class="modal-bg" id="freeModal">
-  <div class="modal" style="max-width:390px;">
+  <div class="modal" style="max-width:440px;">
     <div class="modal-head">
-      <h3>🎁 Ücretsiz İkram Seçimi</h3>
+      <h3>🎁 Ücretsiz Seçenekler</h3>
       <button type="button" class="modal-close" data-close="freeModal">&times;</button>
     </div>
     <div class="modal-body">
       <p style="font-size:0.9rem;font-weight:700;margin-bottom:10px;color:#1f2937;" id="freeItemName"></p>
 
       <div class="ikram-group">
-        <div class="ikram-title">1 - Ekmek</div>
-        <div class="ikram-row">
-          <label class="ikram-choice"><input type="radio" name="ikramEkmek" value="İstiyorum" checked> İstiyorum</label>
-          <label class="ikram-choice"><input type="radio" name="ikramEkmek" value="İstemiyorum"> İstemiyorum</label>
+        <div class="ikram-title">1. Ücretsiz Yan Ürün Seçimi (Birini seçin):</div>
+        <div class="ikram-grid-3">
+          <label class="ikram-choice"><input type="radio" name="freeMainChoice" value="Çoban Salata"> Çoban Salata</label>
+          <label class="ikram-choice"><input type="radio" name="freeMainChoice" value="Piyaz"> Piyaz</label>
+          <label class="ikram-choice"><input type="radio" name="freeMainChoice" value="İçecek"> İçecek</label>
+        </div>
+
+        <div id="freeOnionSubBox" class="ikram-subbox">
+          <div style="font-size:0.8rem;font-weight:700;margin-bottom:6px;color:#a04000;">Soğan Tercihi:</div>
+          <div class="ikram-grid-2">
+            <label class="ikram-choice"><input type="radio" name="freeOnionChoice" value="Soğanlı" checked> Soğanlı</label>
+            <label class="ikram-choice"><input type="radio" name="freeOnionChoice" value="Soğansız"> Soğansız</label>
+          </div>
+        </div>
+
+        <div id="freeDrinkSubBox" class="ikram-subbox">
+          <div style="font-size:0.8rem;font-weight:700;margin-bottom:6px;color:#a04000;">İçecek Seçimi:</div>
+          <div class="ikram-grid-2">
+            <label class="ikram-choice"><input type="radio" name="freeDrinkChoice" value="Kola" checked> Kola</label>
+            <label class="ikram-choice"><input type="radio" name="freeDrinkChoice" value="Fanta"> Fanta</label>
+            <label class="ikram-choice"><input type="radio" name="freeDrinkChoice" value="Gazoz"> Gazoz</label>
+            <label class="ikram-choice"><input type="radio" name="freeDrinkChoice" value="Ayran"> Ayran</label>
+          </div>
         </div>
       </div>
 
       <div class="ikram-group">
-        <div class="ikram-title">2 - Salata / Piyaz (Sadece 1 seçim)</div>
-        <div class="ikram-col">
-          <label class="ikram-choice"><input type="radio" name="ikramSalata" value="Çoban Salata (Soğanlı)" checked> Çoban Salata (Soğanlı)</label>
-          <label class="ikram-choice"><input type="radio" name="ikramSalata" value="Çoban Salata (Soğansız)"> Çoban Salata (Soğansız)</label>
-          <label class="ikram-choice"><input type="radio" name="ikramSalata" value="Piyaz (Soğanlı)"> Piyaz (Soğanlı)</label>
-          <label class="ikram-choice"><input type="radio" name="ikramSalata" value="Piyaz (Soğansız)"> Piyaz (Soğansız)</label>
-          <label class="ikram-choice"><input type="radio" name="ikramSalata" value="İstemiyorum"> İstemiyorum</label>
+        <div class="ikram-title">2. Diğer Ücretsiz Seçenekler:</div>
+        <div class="ikram-grid-2">
+          <label class="ikram-choice"><input type="checkbox" name="freeExtraChoice" value="Ekmek" checked> Ekmek</label>
+          <label class="ikram-choice"><input type="checkbox" name="freeExtraChoice" value="Ketçap"> Ketçap</label>
+          <label class="ikram-choice"><input type="checkbox" name="freeExtraChoice" value="Mayonez"> Mayonez</label>
+          <label class="ikram-choice"><input type="checkbox" name="freeExtraChoice" value="Turşu"> Turşu</label>
+          <label class="ikram-choice"><input type="checkbox" name="freeExtraChoice" value="Acı Biber"> Acı Biber</label>
+          <label class="ikram-choice"><input type="checkbox" name="freeExtraChoice" value="Sirke"> Sirke</label>
+          <label class="ikram-choice"><input type="checkbox" name="freeExtraChoice" value="Limon Suyu"> Limon Suyu</label>
         </div>
       </div>
 
-      <button type="button" class="btn-add" id="confirmAddBtn" style="margin-top:6px;padding:11px;font-size:0.95rem;">Sepete Ekle</button>
+      <button type="button" class="btn-add" id="confirmAddBtn" style="margin-top:6px;padding:11px;font-size:0.95rem;">Seçimi Kaydet ve Sepete Ekle</button>
     </div>
   </div>
 </div>
@@ -580,6 +628,12 @@
         <label>Açıklama</label>
         <input type="text" id="pDesc" placeholder="Kısa ürün açıklaması">
       </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;color:#a04000;">
+          <input type="checkbox" id="pFreeOpt" style="width:18px;height:18px;">
+          Bu üründe Ücretsiz Seçenekler (Çoban Salata / Piyaz / İçecek + Soslar) aktif olsun
+        </label>
+      </div>
       <div style="display:flex;gap:8px;margin-bottom:14px;">
         <button type="button" class="btn-add" id="saveProdBtn" style="width:auto;padding:8px 18px;">Kaydet</button>
         <button type="button" class="btn-add" id="cancelEditBtn" style="width:auto;padding:8px 14px;background:#6b7280;display:none;">İptal</button>
@@ -616,7 +670,6 @@
   let activeCategory = "Tümü";
   let cart = [];
   let pendingProduct = null;
-  let currentEditId = null;
 
   const statusPill = document.getElementById("dbStatusPill");
   const productGrid = document.getElementById("productGrid");
@@ -633,11 +686,39 @@
     setTimeout(() => { t.style.display = "none"; }, 2000);
   }
 
+  // Modal aç/kapat butonları
   document.getElementById("openCartBtn").addEventListener("click", () => openModal("cartModal"));
   document.getElementById("openLoginBtn").addEventListener("click", () => openModal("loginModal"));
   document.querySelectorAll("[data-close]").forEach(btn => {
     btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
   });
+
+  // Ücretsiz seçenekler alt kutu kontrolü
+  function updateFreeSubBoxes() {
+    const main = document.querySelector('input[name="freeMainChoice"]:checked');
+    const onionBox = document.getElementById("freeOnionSubBox");
+    const drinkBox = document.getElementById("freeDrinkSubBox");
+    onionBox.style.display = "none";
+    drinkBox.style.display = "none";
+    if (!main) return;
+    if (main.value === "Çoban Salata" || main.value === "Piyaz") {
+      onionBox.style.display = "block";
+    } else if (main.value === "İçecek") {
+      drinkBox.style.display = "block";
+    }
+  }
+  document.querySelectorAll('input[name="freeMainChoice"]').forEach(r => {
+    r.addEventListener("change", updateFreeSubBoxes);
+  });
+
+  function openFreeOptionsFor(product) {
+    pendingProduct = product;
+    document.getElementById("freeItemName").textContent = (product.name || "Ürün") + " için ücretsiz seçeneklerinizi belirleyin:";
+    document.querySelectorAll('input[name="freeMainChoice"]').forEach(el => el.checked = false);
+    document.querySelectorAll('input[name="freeExtraChoice"]').forEach(el => el.checked = (el.value === "Ekmek"));
+    updateFreeSubBoxes();
+    openModal("freeModal");
+  }
 
   // Logoya 5 kez tıklayınca giriş aç
   let logoClicks = 0;
@@ -647,13 +728,13 @@
     setTimeout(() => logoClicks = 0, 2000);
   });
 
-  // Firebase Canlı Veri Dinleme (id: key SONA alındı, gerçek anahtar her zaman öncelikli!)
+  // Firebase Canlı Veri Dinleme
   onValue(productsRef, (snapshot) => {
     const data = snapshot.val();
     products = [];
     if (data) {
       Object.keys(data).forEach((key) => {
-        products.push({ ...data[key], id: key });
+        if (data[key]) products.push({ id: key, ...data[key] });
       });
     }
     statusPill.textContent = "Canlı Bağlı ✓";
@@ -706,30 +787,63 @@
       const card = document.createElement("div");
       card.className = "card";
       const imgUrl = p.img || p.image || "https://via.placeholder.com/300x180?text=BULVAR+YEMEK";
+      const freeOn = Boolean(p.freeOptionsEnabled);
       card.innerHTML = `
         <img src="${imgUrl}" alt="${p.name || ''}" onerror="this.src='https://via.placeholder.com/300x180?text=BULVAR+YEMEK'">
         <div class="card-body">
-          <div class="card-title">${p.name || ""}</div>
+          <div class="card-title-row">
+            <div class="card-title">${p.name || ""}</div>
+            ${freeOn ? `<button type="button" class="btn-free-badge">Ücretsiz Seçenekler</button>` : ""}
+          </div>
           <div class="card-desc">${p.desc || ""}</div>
           <div class="card-price">${Number(p.price || 0).toFixed(0)} ₺</div>
           <button type="button" class="btn-add">Sepete Ekle</button>
         </div>
       `;
+      const badge = card.querySelector(".btn-free-badge");
+      if (badge) {
+        badge.addEventListener("click", () => openFreeOptionsFor(p));
+      }
       card.querySelector(".btn-add").addEventListener("click", () => {
-        pendingProduct = p;
-        document.getElementById("freeItemName").textContent = (p.name || "Ürün") + " için ikram tercihlerinizi seçin:";
-        openModal("freeModal");
+        if (freeOn) {
+          openFreeOptionsFor(p);
+        } else {
+          const existing = cart.find(i => i.id === p.id && !i.free);
+          if (existing) {
+            existing.qty++;
+          } else {
+            cart.push({
+              id: p.id,
+              name: p.name,
+              price: Number(p.price || 0),
+              free: "",
+              qty: 1
+            });
+          }
+          updateCartUI();
+          showToast("✓ " + p.name + " sepete eklendi!");
+        }
       });
       productGrid.appendChild(card);
     });
   }
 
-  // Ücretsiz ikramları onaylayıp sepete ekleme
+  // Ücretsiz seçenekleri onaylayıp sepete ekleme
   document.getElementById("confirmAddBtn").addEventListener("click", () => {
     if (!pendingProduct) return;
-    const ekmek = document.querySelector('input[name="ikramEkmek"]:checked').value;
-    const salata = document.querySelector('input[name="ikramSalata"]:checked').value;
-    const freeSummary = `Ekmek: ${ekmek} | Salata/Piyaz: ${salata}`;
+    const chosen = [];
+    const main = document.querySelector('input[name="freeMainChoice"]:checked');
+    if (main) {
+      if (main.value === "Çoban Salata" || main.value === "Piyaz") {
+        const onion = document.querySelector('input[name="freeOnionChoice"]:checked');
+        chosen.push(`${main.value} (${onion ? onion.value : "Soğanlı"})`);
+      } else if (main.value === "İçecek") {
+        const drink = document.querySelector('input[name="freeDrinkChoice"]:checked');
+        chosen.push(`İçecek: ${drink ? drink.value : "Ayran"}`);
+      }
+    }
+    document.querySelectorAll('input[name="freeExtraChoice"]:checked').forEach(el => chosen.push(el.value));
+    const freeSummary = chosen.join(", ");
 
     const existing = cart.find(i => i.id === pendingProduct.id && i.free === freeSummary);
     if (existing) {
@@ -767,7 +881,7 @@
       row.innerHTML = `
         <div>
           <strong>${item.name}</strong><br>
-          <small style="color:#6b7280;">${item.free} • ${item.price} ₺</small>
+          <small style="color:#6b7280;">${item.free ? item.free + " • " : ""}${item.price} ₺</small>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
           <button type="button" class="qty-btn minus">-</button>
@@ -818,7 +932,7 @@
     cart.forEach(i => {
       const sub = i.price * i.qty;
       total += sub;
-      msg += `• ${i.qty}x ${i.name} (${i.free}) = ${sub} ₺\n`;
+      msg += `• ${i.qty}x ${i.name}${i.free ? " [" + i.free + "]" : ""} = ${sub} ₺\n`;
     });
     msg += `\n*Toplam:* ${total.toFixed(2)} ₺\n`;
     msg += `*Ödeme:* ${pay}\n\n`;
@@ -862,15 +976,15 @@
   const pPrice = document.getElementById("pPrice");
   const pImg = document.getElementById("pImg");
   const pDesc = document.getElementById("pDesc");
+  const pFreeOpt = document.getElementById("pFreeOpt");
   const adminMsg = document.getElementById("adminMsg");
   const cancelEditBtn = document.getElementById("cancelEditBtn");
 
   function resetForm() {
-    currentEditId = null;
     editProdId.value = "";
     pName.value = ""; pCat.value = ""; pPrice.value = ""; pImg.value = ""; pDesc.value = "";
+    pFreeOpt.checked = false;
     document.getElementById("formProdTitle").textContent = "Yeni Ürün Ekle";
-    document.getElementById("saveProdBtn").textContent = "Kaydet";
     cancelEditBtn.style.display = "none";
   }
   cancelEditBtn.addEventListener("click", resetForm);
@@ -888,16 +1002,16 @@
       category: pCat.value.trim() || "Genel",
       price,
       img: pImg.value.trim(),
-      desc: pDesc.value.trim()
+      desc: pDesc.value.trim(),
+      freeOptionsEnabled: pFreeOpt.checked
     };
     try {
-      const targetId = currentEditId || editProdId.value.trim();
-      if (targetId) {
-        await set(ref(db, "bizim_sofra/products/" + targetId), payload);
-        adminMsg.textContent = "✓ Ürün güncellendi (yeni ürün eklenmedi).";
+      if (editProdId.value) {
+        await set(ref(db, "bizim_sofra/products/" + editProdId.value), payload);
+        adminMsg.textContent = "Ürün güncellendi.";
       } else {
         await push(productsRef, payload);
-        adminMsg.textContent = "✓ Yeni ürün eklendi.";
+        adminMsg.textContent = "Yeni ürün eklendi.";
       }
       adminMsg.style.color = "var(--green)";
       resetForm();
@@ -918,24 +1032,22 @@
       const item = document.createElement("div");
       item.className = "admin-list-item";
       item.innerHTML = `
-        <div><strong>${p.name}</strong> (${p.category}) - <strong>${p.price} ₺</strong></div>
+        <div><strong>${p.name}</strong> (${p.category}) - <strong>${p.price} ₺</strong> ${p.freeOptionsEnabled ? '<span style="color:#a04000;font-size:0.75rem;">[Ücretsiz Seçenek Açık]</span>' : ''}</div>
         <div style="display:flex;gap:6px;">
           <button type="button" class="btn-sm edit-b" style="background:var(--primary);">Düzenle</button>
           <button type="button" class="btn-sm del-b" style="background:var(--danger);">Sil</button>
         </div>
       `;
       item.querySelector(".edit-b").addEventListener("click", () => {
-        currentEditId = p.id;
         editProdId.value = p.id;
         pName.value = p.name || "";
         pCat.value = p.category || "";
         pPrice.value = p.price || "";
         pImg.value = p.img || p.image || "";
         pDesc.value = p.desc || "";
-        document.getElementById("formProdTitle").textContent = "Ürünü Düzenle (" + (p.name || "") + ")";
-        document.getElementById("saveProdBtn").textContent = "Güncelle";
+        pFreeOpt.checked = Boolean(p.freeOptionsEnabled);
+        document.getElementById("formProdTitle").textContent = "Ürünü Düzenle";
         cancelEditBtn.style.display = "inline-block";
-        document.querySelector(".admin-modal .modal-body").scrollTop = 0;
       });
       item.querySelector(".del-b").addEventListener("click", async () => {
         if (!confirm("Bu ürünü silmek istediğine emin misin?")) return;
